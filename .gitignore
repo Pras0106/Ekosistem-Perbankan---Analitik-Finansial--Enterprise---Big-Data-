@@ -1,0 +1,68 @@
+# ============================================================================
+# Java / Maven (Core Banking Ledger)
+# ============================================================================
+target/
+*.jar
+*.war
+*.ear
+*.class
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ============================================================================
+# Scala / sbt (Apache Spark Analytics)
+# ============================================================================
+analytics-spark/target/
+analytics-spark/project/target/
+analytics-spark/project/project/
+*.bsp/
+.bloop/
+.metals/
+
+# ============================================================================
+# Node.js / Next.js (Admin Portal)
+# ============================================================================
+node_modules/
+admin-portal/node_modules/
+admin-portal/.next/
+admin-portal/out/
+admin-portal/build/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ============================================================================
+# Python / FastAPI (Fraud Detector)
+# ============================================================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ============================================================================
+# Logs, Backups, Databases & Temporary Files
+# ============================================================================
+logs/
+*.log
+backups/
+*.sql.gz
+*.dump
+
+# ============================================================================
+# OS & IDE
+# ============================================================================
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo

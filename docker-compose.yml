@@ -1,0 +1,41 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-free:23-slim
+    container_name: core-banking-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: CoreBankAdminPassword123!
+      APP_USER: corebank
+      APP_USER_PASSWORD: CoreBankPassword123!
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+  analytics-db:
+    image: postgres:16-alpine
+    container_name: core-banking-analytics-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: corebank_analytics
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: AnalyticsPassword123!
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./analytics-spark/init-analytics-db.sql:/docker-entrypoint-initdb.d/01-init-analytics-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analytics -d corebank_analytics"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  oracle_data:
+  postgres_data:
